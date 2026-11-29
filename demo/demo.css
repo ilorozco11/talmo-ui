@@ -1,0 +1,114 @@
+/* Showcase chrome only — not part of the library bundle. */
+.hero {
+  display: grid;
+  gap: 22px;
+  margin: 12px 0 36px;
+  padding: 8px 0 8px;
+  max-width: 760px;
+}
+.hero h1 {
+  font-size: clamp(44px, 7vw, 72px);
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  line-height: 0.95;
+}
+.hero__lead {
+  font-size: var(--fs-xl);
+  color: var(--muted);
+  max-width: 48ch;
+  line-height: 1.45;
+}
+.hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.size-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 10px;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow);
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.size-badge b { font-variant-numeric: tabular-nums; }
+.size-badge small { color: var(--muted); font-weight: 600; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.install {
+  margin: 0 0 48px;
+}
+.install pre,
+.doc__code {
+  margin: 0;
+  padding: 16px 18px;
+  background: var(--ink-card);
+  color: var(--ink-card-text);
+  border-radius: var(--r-lg);
+  box-shadow: inset 0 0 0 1px var(--ink-card-line), var(--shadow);
+  overflow: auto;
+  font: 500 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+.install__card,
+.doc {
+  position: relative;
+}
+.copy-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+}
+.install__card { position: relative; }
+.install__card .copy-btn { top: 10px; right: 10px; }
+
+.doc {
+  margin-top: var(--gap);
+}
+.doc + .doc { margin-top: 28px; }
+.doc__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.doc__head h3 { font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.015em; }
+.doc__live { margin-bottom: 12px; }
+.doc__code { max-height: 240px; }
+
+.gh {
+  display: inline-flex;
+  align-items: center;
+}
+
+.kit-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 20px;
+}
+
+.foot a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+.foot a:hover { text-decoration-color: currentColor; }
+
+@media (width <= 760px) {
+  .hero { margin-top: 4px; }
+  .hero h1 { font-size: 40px; }
+  .copy-btn { position: static; margin: 0 0 8px auto; display: flex; }
+  .install__card .copy-btn { position: static; margin: 0 0 8px auto; }
+}
+
+.install pre code,
+.doc__code code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+  border-radius: 0;
+}
