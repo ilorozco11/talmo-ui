@@ -1,0 +1,33 @@
+{
+  "name": "talmo-ui",
+  "version": "1.0.0",
+  "description": "A zero-dependency vanilla JS + CSS component library inspired by the Talmo studio planner.",
+  "type": "module",
+  "exports": {
+    ".": "./src/talmo.js",
+    "./talmo.css": "./src/talmo.css",
+    "./min": "./out/talmo.min.js",
+    "./min.css": "./out/talmo.min.css"
+  },
+  "files": ["src", "out", "demo", "README.md"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "site": "node scripts/build.mjs && node scripts/site.mjs",
+    "test": "node test/talmo.test.mjs && node scripts/build.mjs && node test/smoke.mjs",
+    "size": "node scripts/build.mjs",
+    "demo": "node scripts/build.mjs && node scripts/site.mjs && node scripts/serve.mjs"
+  },
+  "keywords": ["ui", "components", "vanilla-js", "css", "talmo"],
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "puppeteer-core": "^24.43.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ilorozco11/talmo-ui.git"
+  },
+  "homepage": "https://ilorozco11.github.io/talmo-ui/",
+  "bugs": {"url": "https://github.com/ilorozco11/talmo-ui/issues"},
+  "author": "ilorozco11"
+}

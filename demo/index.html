@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Talmo UI — a 11 KB gzip vanilla component kit</title>
+  <meta name="description" content="Zero-dependency vanilla JS + CSS component library inspired by the Talmo studio planner. 10.93 KB gzipped." />
+  <meta name="theme-color" content="#e5e5e2" />
+  <link rel="canonical" href="https://ilorozco11.github.io/talmo-ui/demo/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Talmo UI — a 11 KB gzip vanilla component kit" />
+  <meta property="og:description" content="Zero-dependency buttons, cards, planner chrome, modal, toast, finder and theme — measured from the Talmo studio look." />
+  <meta property="og:url" content="https://ilorozco11.github.io/talmo-ui/" />
+  <meta property="og:image" content="https://ilorozco11.github.io/talmo-ui/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Talmo UI — a 11 KB gzip vanilla component kit" />
+  <meta name="twitter:description" content="Zero-dependency vanilla JS + CSS. 10.93 KB gzipped." />
+  <meta name="twitter:image" content="https://ilorozco11.github.io/talmo-ui/og.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../out/talmo.min.css" />
+  <link rel="stylesheet" href="demo.css" />
+  <script type="module" src="../out/talmo.min.js"></script>
+</head>
+<body>
+  
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
+  <symbol id="i-task" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M21 19a5 5 0 0 0-6-4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V8M10 20V4M16 20v-8M22 20H2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-chevr" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h8l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v6h6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="9" r="2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5 4 20z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M5 19V6h3v13M5 6h14M16 19V10h3v9" stroke-width="1.9"/></symbol>
+  <symbol id="i-fee" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 12h8M12 9v6"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.04 1.53 1.04.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84a9.56 9.56 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2z" stroke="none" fill="currentColor"/></symbol>
+</svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app">
+    <header class="top">
+      <div class="top__in">
+        <button class="ibtn top__menu" type="button" data-tl-open="nav-drawer" data-tl-kind="drawer" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <a class="brand" href="#home">
+          <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-mark"/></svg></span>
+          <span class="brand__text"><b>Talmo UI</b><small>Northfield studio</small></span>
+        </a>
+        <nav class="tnav" data-tl="tnav" aria-label="Primary">
+          <span class="tnav__pill" aria-hidden="true"></span>
+          <a class="tnav__item" href="#home" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-mark"/></svg><span class="tnav__label">Overview</span></a>
+          <a class="tnav__item" href="#studio"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><span class="tnav__label">Studio</span></a>
+          <a class="tnav__item" href="#planner"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span class="tnav__label">Planner</span></a>
+          <a class="tnav__item" href="#kit-table"><svg class="ico" aria-hidden="true"><use href="#i-task"/></svg><span class="tnav__label">Tasks</span><span class="tnav__count">4</span></a>
+          <a class="tnav__item" href="#projects"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span class="tnav__label">Projects</span></a>
+          <a class="tnav__item" href="#kit"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span class="tnav__label">Library</span></a>
+        </nav>
+        <button class="top__search" type="button" data-tl-open="finder" data-tl-kind="modal" aria-label="Search">
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="top__search-txt">Search…</span>
+          <span class="kbd">⌘K</span>
+        </button>
+        <div class="tools">
+          <button class="ibtn top__theme" type="button" data-tl="theme" aria-label="Switch to dark mode"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg></button>
+          <button class="ibtn" type="button" data-tl="menu" aria-controls="notice-pop" aria-expanded="false" aria-label="Notifications">
+            <svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="ibtn__badge">3</span>
+          </button>
+          <button class="mebtn" type="button" data-tl="menu" aria-controls="me-pop" aria-expanded="false" aria-label="Account">
+            <span class="av av--lg">AV</span>
+          </button>
+          <a class="btn btn--primary top__new gh" href="https://github.com/ilorozco11/talmo-ui"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg> <span>GitHub</span></a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="content">
+      <section class="hero" id="home">
+        <h1>The lightest Talmo-look kit.</h1>
+        <p class="hero__lead">Zero-dependency vanilla JS and one CSS file. Tokens, cards, planner chrome, modal, toast and a ⌘K finder — measured from the public Talmo studio planner, then rebuilt from scratch.</p>
+        <div class="hero__badges" aria-label="Bundle size">
+          <span class="size-badge"><small>JS gzip</small><b data-size="js-gzip">3.83 KB</b></span>
+          <span class="size-badge"><small>CSS gzip</small><b data-size="css-gzip">7.10 KB</b></span>
+          <span class="size-badge"><small>Total gzip</small><b data-size="total-gzip">10.93 KB</b></span>
+          <span class="size-badge"><small>Minified</small><b data-size="total-min">42.77 KB</b></span>
+          <span class="size-badge"><small>Dependencies</small><b>0</b></span>
+        </div>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#install"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Install</a>
+          <a class="btn" href="#studio">Studio example</a>
+          <a class="btn" href="#kit">Component gallery</a>
+          <a class="btn btn--ghost" href="https://github.com/ilorozco11/talmo-ui"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg> Source</a>
+        </div>
+      </section>
+
+      <section class="install" id="install">
+        <p class="section-label">Install</p>
+        <h2 class="kit__h" style="margin-top:0">One CSS file, one module.</h2>
+        <p class="kit__lead">No build step required to try it. Use the jsDelivr snippet below, or clone the repo and run npm run build for the minified files.</p>
+        <div class="install__card">
+          <button class="btn btn--sm btn--light copy-btn" type="button" data-copy-target="#code-install">Copy</button>
+          <pre id="code-install"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ilorozco11/talmo-ui@main/src/talmo.css" /&gt;
+&lt;script type="module"&gt;
+  import { toast, theme } from "https://cdn.jsdelivr.net/gh/ilorozco11/talmo-ui@main/src/talmo.js";
+  theme.set("light");
+  toast.show("Saved");
+&lt;/script&gt;</code></pre>
+        </div>
+      </section>
+
+      <header class="phead" id="studio">
+        <div class="phead__text">
+          <h1>Studio</h1>
+          <p>Tuesday 17 November · 3 sessions left for you today · <a class="linkbtn" href="#kit-table">4 drawings waiting for review</a></p>
+        </div>
+        <div class="phead__actions">
+          <span class="livepill"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-sun"/></svg> <span>9°<small>Dry · good for site</small></span></span>
+          <button class="btn btn--primary" type="button" data-tl-open="book-modal"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Book a session</button>
+        </div>
+      </header>
+
+      <section class="kpis" aria-label="This week">
+        <article class="kpi kpi--ink">
+          <div class="kpi__label"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Booked this week</div>
+          <div class="kpi__value">176 <small>/ 240h</small></div>
+          <div class="kpi__foot">
+            <span>73% of the studio’s hours</span>
+            <svg class="spark" viewBox="0 0 92 30" aria-hidden="true">
+              <path class="spark__area" d="M0 24 L8 22 16 18 24 20 32 14 40 16 48 10 56 12 64 8 76 11 92 6 V30 H0Z"/>
+              <path d="M0 24 L8 22 16 18 24 20 32 14 40 16 48 10 56 12 64 8 76 11 92 6"/>
+            </svg>
+          </div>
+        </article>
+        <article class="kpi">
+          <div class="kpi__label"><svg class="ico" aria-hidden="true"><use href="#i-task"/></svg> Open tasks</div>
+          <div class="kpi__value">14</div>
+          <div class="kpi__foot">
+            <span class="pill pill--warn pill--nodot">4 for review</span>
+            <span class="pill pill--plain">0 late</span>
+          </div>
+        </article>
+        <article class="kpi">
+          <div class="kpi__label"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg> Files this week</div>
+          <div class="kpi__value">11</div>
+          <div class="kpi__foot">128.4 MB uploaded</div>
+        </article>
+        <article class="kpi">
+          <div class="kpi__label"><svg class="ico" aria-hidden="true"><use href="#i-fee"/></svg> Fees, last 3 weeks</div>
+          <div class="kpi__value">£52,410</div>
+          <div class="kpi__foot">£186,200 left to earn</div>
+        </article>
+      </section>
+
+      <div class="layout-floor">
+        <section class="card card--flush" id="planner" style="padding:18px 18px 12px">
+          <div class="chead">
+            <div class="chead__text">
+              <h2>Today on the floor</h2>
+              <p>Tap a session to open it · 10:24 now</p>
+            </div>
+            <div class="seg seg--ink" data-tl="seg" role="group" aria-label="Filter sessions">
+              <span class="seg__thumb" aria-hidden="true"></span>
+              <button type="button" aria-pressed="true">Everyone</button>
+              <button type="button" aria-pressed="false">Mine</button>
+            </div>
+            <a class="ibtn ibtn--sm" href="#kit" aria-label="Open the planner"><svg class="ico" aria-hidden="true"><use href="#i-chevr"/></svg></a>
+          </div>
+          <div class="tl">
+            <div class="tl__head">
+              <div class="tl__corner">Team</div>
+              <div class="tl__hours" style="position:relative">
+                <span>08:00</span><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span>
+                <span class="tl__now" style="left:21.8%;height:22px;top:auto;bottom:0"><b>10:24</b></span>
+              </div>
+            </div>
+            <div class="tl__row">
+              <div class="tl__who"><span class="av av--sm">AV</span> Ana</div>
+              <div class="tl__track">
+                <span class="tl__now" style="left:21.8%"></span>
+                <button class="sess sess--lite" type="button" data-tl-open="book-modal" style="left:9.09%;width:4.55%" title="Stand-up"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span class="sess__label">Stand-up</span></button><button class="sess" type="button" data-tl-open="book-modal" style="left:27.27%;width:13.64%" title="Library review"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> <span class="sess__label">Library review</span></button><button class="sess sess--lite" type="button" data-tl-open="book-modal" style="left:72.73%;width:9.09%" title="Fee proposal"><svg class="ico" aria-hidden="true"><use href="#i-fee"/></svg> <span class="sess__label">Fee proposal</span></button>
+              </div>
+            </div>
+            <div class="tl__row">
+              <div class="tl__who"><span class="av av--sm">BC</span> Ben</div>
+              <div class="tl__track">
+                <span class="tl__now" style="left:21.8%"></span>
+                <button class="sess" type="button" data-tl-open="book-modal" style="left:18.18%;width:18.18%" title="Window schedule"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg> <span class="sess__label">Window schedule</span></button><button class="sess" type="button" data-tl-open="book-modal" style="left:63.64%;width:13.64%" title="Section drawings"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg> <span class="sess__label">Section drawings</span></button>
+              </div>
+            </div>
+            <div class="tl__row">
+              <div class="tl__who"><span class="av av--sm">CN</span> Chi</div>
+              <div class="tl__track">
+                <span class="tl__now" style="left:21.8%"></span>
+                <button class="sess sess--lite" type="button" data-tl-open="book-modal" style="left:4.55%;width:11.36%" title="Joinery details"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span class="sess__label">Joinery details</span></button><button class="sess" type="button" data-tl-open="book-modal" style="left:36.36%;width:13.64%" title="Quay House visit"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> <span class="sess__label">Quay House visit</span></button><button class="sess sess--lite" type="button" data-tl-open="book-modal" style="left:68.18%;width:13.64%" title="Material board"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> <span class="sess__label">Material board</span></button>
+              </div>
+            </div>
+            <div class="tl__row">
+              <div class="tl__who"><span class="av av--sm">DP</span> Drew</div>
+              <div class="tl__track">
+                <span class="tl__now" style="left:21.8%"></span>
+                <button class="sess" type="button" data-tl-open="book-modal" style="left:13.64%;width:18.18%" title="Marsh View survey"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> <span class="sess__label">Marsh View survey</span></button><button class="sess" type="button" data-tl-open="book-modal" style="left:54.55%;width:13.64%" title="Planting plan"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg> <span class="sess__label">Planting plan</span></button>
+              </div>
+            </div>
+            <div class="tl__row">
+              <div class="tl__who"><span class="av av--sm">ES</span> Eva</div>
+              <div class="tl__track">
+                <span class="tl__now" style="left:21.8%"></span>
+                <button class="sess" type="button" data-tl-open="book-modal" style="left:4.55%;width:18.18%" title="Roof options model"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> <span class="sess__label">Roof options model</span></button><button class="sess" type="button" data-tl-open="book-modal" style="left:50.00%;width:13.64%" title="Handover pack"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> <span class="sess__label">Handover pack</span></button>
+              </div>
+            </div>
+            <div class="tl__row">
+              <div class="tl__who"><span class="av av--sm">FA</span> Farid</div>
+              <div class="tl__track">
+                <span class="tl__now" style="left:21.8%"></span>
+                <button class="sess" type="button" data-tl-open="book-modal" style="left:9.09%;width:22.73%" title="Courtyard renders"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> <span class="sess__label">Courtyard renders</span></button><button class="sess sess--lite" type="button" data-tl-open="book-modal" style="left:59.09%;width:13.64%" title="Night render"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> <span class="sess__label">Night render</span></button>
+              </div>
+            </div>
+            <div class="tl__row">
+              <div class="tl__who"><span class="av av--sm">GW</span> Gia</div>
+              <div class="tl__track">
+                <span class="tl__now" style="left:21.8%"></span>
+                <button class="sess" type="button" data-tl-open="book-modal" style="left:18.18%;width:9.09%" title="Invoices & time"><svg class="ico" aria-hidden="true"><use href="#i-fee"/></svg> <span class="sess__label">Invoices & time</span></button><button class="sess sess--lite" type="button" data-tl-open="book-modal" style="left:45.45%;width:9.09%" title="Supplier calls"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg> <span class="sess__label">Supplier calls</span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card card--ink next-card" style="padding:20px 22px 18px">
+          <div class="chead">
+            <div class="chead__text">
+              <h2>Next up</h2>
+              <p>Your day, Ana</p>
+            </div>
+          </div>
+          <p class="next__when">In 36 min</p>
+          <h3 class="next__title">Library massing review</h3>
+          <p class="next__sub"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-clock"/></svg> 11:00–12:30 · Hill School library</p>
+          <div class="next__row">
+            <span class="avstack"><span class="av av--sm">AV</span><span class="av av--sm">ES</span><span class="av av--sm">DP</span></span>
+            <div class="btnrow" style="margin:0">
+              <button class="btn btn--sm btn--ghost-ink" type="button" id="btn-nudge">+15 min</button>
+              <button class="btn btn--sm btn--light" type="button" data-tl-open="book-modal" style="background:#f4f4f4;color:#0a0a0a">Open</button>
+            </div>
+          </div>
+          <div class="next-later">
+            <p>After that</p>
+            <button type="button" data-tl-open="book-modal">
+              <span class="t">14:00</span>
+              <span><b>Client call · Quay House</b><small>Quay House retrofit</small></span>
+              <svg class="ico ico--sm" aria-hidden="true"><use href="#i-chevr"/></svg>
+            </button>
+            <button type="button" data-tl-open="book-modal">
+              <span class="t">16:00</span>
+              <span><b>Fee proposal · loft</b><small>Harbour loft</small></span>
+              <svg class="ico ico--sm" aria-hidden="true"><use href="#i-chevr"/></svg>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="layout-lower">
+        <section class="card">
+          <div class="chead">
+            <div class="chead__text">
+              <h2>Portfolio progress</h2>
+              <p>Fee-weighted, all live projects</p>
+            </div>
+          </div>
+          <p style="font-size:var(--fs-display);font-weight:600;letter-spacing:-.03em;line-height:1">58.4<span style="font-size:var(--fs-xl)">%</span></p>
+          <div class="bars" style="margin-top:18px">
+            <div class="bars__row"><span>Architecture</span><span class="bars__track"><i class="bars__bar" style="width:62%"></i></span><span>62.0%</span></div>
+            <div class="bars__row"><span>Interiors</span><span class="bars__track"><i class="bars__bar" style="width:59%"></i></span><span>59.1%</span></div>
+            <div class="bars__row bars--dim"><span>Landscape</span><span class="bars__track"><i class="bars__bar" style="width:29%"></i></span><span>29.0%</span></div>
+          </div>
+        </section>
+
+        <section class="card" id="projects">
+          <div class="chead">
+            <div class="chead__text">
+              <h2>Live projects</h2>
+              <p>6 on the books</p>
+            </div>
+            <a class="chip-mini" href="#kit">All projects</a>
+          </div>
+          <div class="plist">
+            <a class="plist__row" href="#kit">
+              <span><b>Quay House retrofit</b><small>Dr. L. Hart · Handover</small></span>
+              <span class="sdots"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-now"></i></span>
+              <span>94%</span>
+              <span class="due muted">In 4 days</span>
+            </a>
+            <a class="plist__row" href="#kit">
+              <span><b>Elm Park clinic</b><small>Pell Clinic · On site</small></span>
+              <span class="sdots"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-now"></i><i></i></span>
+              <span>81%</span>
+              <span class="due muted">2 Dec</span>
+            </a>
+            <a class="plist__row" href="#kit">
+              <span><b>Garden pavilion</b><small>Avon Gardens · Technical</small></span>
+              <span class="sdots"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-now"></i><i></i></span>
+              <span>68%</span>
+              <span class="due muted">19 Dec</span>
+            </a>
+            <a class="plist__row" href="#kit">
+              <span><b>Marsh View hut</b><small>Severn Trust · Concept</small></span>
+              <span class="sdots"><i class="is-done"></i><i class="is-done"></i><i class="is-now"></i><i></i><i></i><i></i></span>
+              <span>28%</span>
+              <span class="due muted">9 Jan</span>
+            </a>
+            <a class="plist__row" href="#kit">
+              <span><b>Harbour loft</b><small>Private client · Concept</small></span>
+              <span class="sdots"><i class="is-done"></i><i class="is-now"></i><i></i><i></i><i></i></span>
+              <span>19%</span>
+              <span class="due muted">22 Jan</span>
+            </a>
+            <a class="plist__row" href="#kit">
+              <span><b>Hill School library</b><small>Hill Academy · Developed</small></span>
+              <span class="sdots"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-now"></i><i></i><i></i></span>
+              <span>51%</span>
+              <span class="due muted">30 Jan</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="card card--ink">
+          <div class="chead">
+            <div class="chead__text">
+              <h2>Latest drawing</h2>
+              <p>Elm Park clinic</p>
+            </div>
+            <span class="pill pill--accent pill--nodot">PDF</span>
+          </div>
+          <p style="font-weight:600">Snag_list_17-11.pdf</p>
+          <p class="muted" style="font-size:var(--fs-sm);margin:2px 0 8px">742 KB · v1 · Chi Ngo · 24 min ago</p>
+          <div class="drawing" aria-hidden="true">
+            <svg viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="18" y="22" width="164" height="116" rx="2"/>
+              <rect x="28" y="32" width="70" height="50"/>
+              <rect x="108" y="32" width="64" height="50"/>
+              <rect x="28" y="92" width="144" height="36"/>
+              <path d="M28 57h70M143 32v50M28 110h144"/>
+              <circle cx="155" cy="48" r="6"/>
+              <path d="M160 130l12-18" stroke-width="1.4"/>
+            </svg>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid2" style="margin-top:var(--gap)" id="team">
+        <section class="card">
+          <div class="chead">
+            <div class="chead__text">
+              <h2>Who has room this week</h2>
+              <p>Booked hours against each person’s week</p>
+            </div>
+            <a class="chip-mini" href="#kit">Capacity</a>
+          </div>
+          <button class="cap" type="button">
+            <span class="av ">AV</span>
+            <span class="cap__meta"><b>Ana Voss</b></span>
+            <span class="cap__bar"><i class="cap__fill" style="width:73%"></i></span>
+            <span class="cap__hrs">27.5h / 37.5h</span>
+          </button>
+          <button class="cap" type="button">
+            <span class="av ">BC</span>
+            <span class="cap__meta"><b>Ben Cole</b></span>
+            <span class="cap__bar"><i class="cap__fill" style="width:88%"></i></span>
+            <span class="cap__hrs">33.0h / 37.5h</span>
+          </button>
+          <button class="cap" type="button">
+            <span class="av ">CN</span>
+            <span class="cap__meta"><b>Chi Ngo</b></span>
+            <span class="cap__bar"><i class="cap__fill" style="width:68%"></i></span>
+            <span class="cap__hrs">25.5h / 37.5h</span>
+          </button>
+          <button class="cap" type="button">
+            <span class="av ">DP</span>
+            <span class="cap__meta"><b>Drew Pall</b></span>
+            <span class="cap__bar"><i class="cap__fill" style="width:87%"></i></span>
+            <span class="cap__hrs">26.0h / 30h</span>
+          </button>
+          <button class="cap" type="button">
+            <span class="av ">ES</span>
+            <span class="cap__meta"><b>Eva Shore</b></span>
+            <span class="cap__bar"><i class="cap__fill" style="width:69%"></i></span>
+            <span class="cap__hrs">25.8h / 37.5h</span>
+          </button>
+          <button class="cap" type="button">
+            <span class="av ">FA</span>
+            <span class="cap__meta"><b>Farid Alam</b></span>
+            <span class="cap__bar"><i class="cap__fill" style="width:63%"></i></span>
+            <span class="cap__hrs">23.5h / 37.5h</span>
+          </button>
+          <button class="cap" type="button">
+            <span class="av ">GW</span>
+            <span class="cap__meta"><b>Gia West</b></span>
+            <span class="cap__bar"><i class="cap__fill" style="width:64%"></i></span>
+            <span class="cap__hrs">14.5h / 22.5h</span>
+          </button>
+        </section>
+        <section class="card">
+          <div class="chead">
+            <div class="chead__text">
+              <h2>Recent files</h2>
+              <p>Across every project</p>
+            </div>
+            <button class="btn btn--sm" type="button" data-tl-open="upload-modal"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-upload"/></svg> Upload</button>
+          </div>
+          <button class="frow" type="button">
+            <span class="frow__ico"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <span style="flex:1;min-width:0"><b>Snag_list_17-11.pdf</b><small>Elm Park clinic · 24 min ago</small></span>
+            <small class="muted">742 KB</small>
+          </button>
+          <button class="frow" type="button">
+            <span class="frow__ico"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <span style="flex:1;min-width:0"><b>Massing_v3.skp</b><small>Hill School library · 52 min ago</small></span>
+            <small class="muted">41.8 MB</small>
+          </button>
+          <button class="frow" type="button">
+            <span class="frow__ico"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <span style="flex:1;min-width:0"><b>Courtyard_dusk.jpg</b><small>Garden pavilion · 2 h ago</small></span>
+            <small class="muted">8.6 MB</small>
+          </button>
+          <button class="frow" type="button">
+            <span class="frow__ico"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <span style="flex:1;min-width:0"><b>Handover_pack.pdf</b><small>Quay House retrofit · 2 h ago</small></span>
+            <small class="muted">11.4 MB</small>
+          </button>
+          <button class="frow" type="button">
+            <span class="frow__ico"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <span style="flex:1;min-width:0"><b>GA_plans_rev_C.dwg</b><small>Garden pavilion · 4 h ago</small></span>
+            <small class="muted">6.1 MB</small>
+          </button>
+        </section>
+      </div>
+
+      <section class="kit" id="kit">
+        <h2 class="kit__h">Component library</h2>
+        <p class="kit__lead">Every public class and hook, live. Copy the snippet beside each example. Interactive parts use <code>data-tl</code> attributes; static chrome is CSS only.</p>
+        <nav class="kit-nav" aria-label="Components">
+          <a class="chip-mini" href="#doc-buttons">Buttons</a>
+          <a class="chip-mini" href="#doc-chips">Chips</a>
+          <a class="chip-mini" href="#doc-tabs">Tabs</a>
+          <a class="chip-mini" href="#doc-fold">Accordion</a>
+          <a class="chip-mini" href="#doc-forms">Forms</a>
+          <a class="chip-mini" href="#doc-table">Table</a>
+          <a class="chip-mini" href="#doc-overlay">Overlays</a>
+          <a class="chip-mini" href="#doc-empty">Empty</a>
+        </nav>
+
+        <article class="doc" id="doc-buttons">
+          <div class="doc__head"><h3>Buttons, icons, pills</h3></div>
+          <div class="doc__live">
+          <div class="card">
+            <div class="btnrow" style="margin:0">
+              <button class="btn btn--primary" type="button"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Primary</button>
+              <button class="btn" type="button">Default</button>
+              <button class="btn btn--ghost" type="button">Ghost</button>
+              <button class="btn btn--sm" type="button">Small</button>
+              <button class="btn btn--danger" type="button">Danger</button>
+              <button class="btn" type="button" disabled>Disabled</button>
+              <button class="ibtn" type="button" aria-label="Search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+              <button class="ibtn ibtn--dark" type="button" aria-label="Add"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              <span class="kbd">⌘K</span>
+              <span class="pill pill--good">On track</span>
+              <span class="pill pill--warn">Review</span>
+              <span class="pill pill--bad">Late</span>
+              <span class="badge">5</span>
+            </div>
+          </div>
+</div>
+          <div class="install__card">
+            <button class="btn btn--sm copy-btn" type="button" data-copy-target="#code-doc-buttons">Copy</button>
+            <pre class="doc__code" id="code-doc-buttons"><code>&lt;button class="btn btn--primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn"&gt;Default&lt;/button&gt;
+&lt;button class="btn btn--ghost"&gt;Ghost&lt;/button&gt;
+&lt;button class="ibtn" aria-label="Search"&gt;&lt;svg class="ico"&gt;…&lt;/svg&gt;&lt;/button&gt;
+&lt;span class="pill pill--good"&gt;On track&lt;/span&gt;
+&lt;span class="kbd"&gt;⌘K&lt;/span&gt;</code></pre>
+          </div>
+        </article>
+
+        <article class="doc" id="doc-chips">
+          <div class="doc__head"><h3>Chips & segmented control</h3></div>
+          <div class="doc__live">
+          <div class="card">
+            <div class="chips" data-tl="chips">
+              <button class="chip" type="button" aria-pressed="true">Architecture <span class="badge">8</span></button>
+              <button class="chip" type="button" aria-pressed="false">Interiors <span class="badge">4</span></button>
+              <button class="chip" type="button" aria-pressed="false">Landscape <span class="badge">2</span></button>
+            </div>
+            <div style="margin-top:14px">
+              <div class="seg seg--ink" data-tl="seg" role="group" aria-label="View">
+                <span class="seg__thumb" aria-hidden="true"></span>
+                <button type="button" aria-pressed="true">Week</button>
+                <button type="button" aria-pressed="false">Agenda</button>
+                <button type="button" aria-pressed="false">Month</button>
+              </div>
+            </div>
+          </div>
+</div>
+          <div class="install__card">
+            <button class="btn btn--sm copy-btn" type="button" data-copy-target="#code-doc-chips">Copy</button>
+            <pre class="doc__code" id="code-doc-chips"><code>&lt;div class="chips" data-tl="chips"&gt;
+  &lt;button class="chip" aria-pressed="true"&gt;Architecture&lt;/button&gt;
+  &lt;button class="chip" aria-pressed="false"&gt;Interiors&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="seg seg--ink" data-tl="seg" role="group"&gt;
+  &lt;span class="seg__thumb"&gt;&lt;/span&gt;
+  &lt;button type="button" aria-pressed="true"&gt;Week&lt;/button&gt;
+  &lt;button type="button" aria-pressed="false"&gt;Agenda&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </article>
+
+        <article class="doc" id="doc-tabs">
+          <div class="doc__head"><h3>Tabs & accordion</h3></div>
+          <div class="doc__live">
+          <div class="card">
+          <div class="tabs" data-tl="tabs" role="tablist" aria-label="Views">
+            <span class="tabs__line" aria-hidden="true"></span>
+            <button type="button" role="tab" id="tab-week" aria-controls="panel-week" aria-selected="true">Week</button>
+            <button type="button" role="tab" id="tab-agenda" aria-controls="panel-agenda" aria-selected="false">Agenda</button>
+            <button type="button" role="tab" id="tab-month" aria-controls="panel-month" aria-selected="false">Month</button>
+          </div>
+          <div id="panel-week" role="tabpanel" aria-labelledby="tab-week">
+            <p>Week view is a strip of days — the Talmo planner snaps sessions to 15 minutes. This kit shows the chrome, not the drag engine.</p>
+          </div>
+          <div id="panel-agenda" role="tabpanel" aria-labelledby="tab-agenda" hidden>
+            <p>Agenda lists sessions in time order for the selected people and disciplines.</p>
+          </div>
+          <div id="panel-month" role="tabpanel" aria-labelledby="tab-month" hidden>
+            <p>Month calendar in the original template holds site visits, client meetings and deadlines.</p>
+          </div>
+          <div data-tl="accordion" id="doc-fold" style="margin-top:8px">
+            <div class="fold is-open">
+              <button class="fold__head" type="button" aria-expanded="true">How do I include the library? <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+              <div class="fold__body">Link <code>talmo.css</code> and import <code>talmo.js</code> as a module. Markup uses the class names in the README; <code>init()</code> runs on DOM ready and wires every <code>data-tl</code> hook.</div>
+            </div>
+            <div class="fold">
+              <button class="fold__head" type="button" aria-expanded="false">Does this replace the paid Talmo app? <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+              <div class="fold__body">No. Talmo is a full React planner (linked sessions, task board, files, reports). This is a light visual kit you can drop into any site. Sample names and figures in the demo are original, not the template’s studio data.</div>
+            </div>
+            <div class="fold">
+              <button class="fold__head" type="button" aria-expanded="false">How is theme stored? <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+              <div class="fold__body">A <code>data-theme</code> attribute on <code>&lt;html&gt;</code> swaps CSS custom properties. The preference is saved to <code>localStorage</code> under <code>talmo-ui:theme</code>.</div>
+            </div>
+          </div>
+          </div>
+</div>
+          <div class="install__card">
+            <button class="btn btn--sm copy-btn" type="button" data-copy-target="#code-doc-tabs">Copy</button>
+            <pre class="doc__code" id="code-doc-tabs"><code>&lt;div class="tabs" data-tl="tabs" role="tablist"&gt;
+  &lt;span class="tabs__line"&gt;&lt;/span&gt;
+  &lt;button role="tab" aria-controls="panel-week" aria-selected="true"&gt;Week&lt;/button&gt;
+  &lt;button role="tab" aria-controls="panel-agenda" aria-selected="false"&gt;Agenda&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="panel-week" role="tabpanel"&gt;…&lt;/div&gt;
+
+&lt;div data-tl="accordion"&gt;
+  &lt;div class="fold is-open"&gt;
+    &lt;button class="fold__head" aria-expanded="true"&gt;Title&lt;/button&gt;
+    &lt;div class="fold__body"&gt;Answer&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </article>
+
+        <article class="doc" id="doc-forms">
+          <div class="doc__head"><h3>Forms & controls</h3></div>
+          <div class="doc__live">
+        <div class="card">
+          <form class="formgrid" onsubmit="event.preventDefault(); window.TalmoToast && TalmoToast('Message queued');">
+            <label class="field"><span>Name</span><input class="input" name="name" value="Ana Voss" /></label>
+            <label class="field"><span>Email</span><input class="input" type="email" name="email" placeholder="ana@northfield.studio" /></label>
+            <label class="field"><span>Discipline</span>
+              <select class="select">
+                <option>Architecture</option>
+                <option>Interiors</option>
+                <option>Landscape</option>
+              </select>
+            </label>
+            <label class="field"><span>Hours this week</span>
+              <span class="stepper" data-tl="stepper" data-min="0" data-max="40" data-value="28">
+                <button type="button" aria-label="Decrease"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <output>28</output>
+                <button type="button" class="is-add" aria-label="Increase"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </span>
+            </label>
+            <label class="field span2"><span>Message</span><textarea class="textarea" rows="4" placeholder="Ask the studio a question…"></textarea></label>
+            <div class="span2" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+              <button class="switch" type="button" data-tl="switch" role="switch" aria-checked="true" aria-label="Billable"><i></i></button>
+              <span class="muted" style="font-weight:600;font-size:var(--fs-sm)">Billable by default</span>
+              <button class="check" type="button" data-tl="check" role="checkbox" aria-checked="false" aria-label="Notify the team">
+                <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+              </button>
+              <span class="muted" style="font-weight:600;font-size:var(--fs-sm)">Notify the team</span>
+            </div>
+            <div class="formfoot span2">
+              <button class="btn btn--ghost" type="reset">Cancel</button>
+              <button class="btn btn--primary" type="submit">Send</button>
+            </div>
+          </form>
+        </div>
+</div>
+          <div class="install__card">
+            <button class="btn btn--sm copy-btn" type="button" data-copy-target="#code-doc-forms">Copy</button>
+            <pre class="doc__code" id="code-doc-forms"><code>&lt;label class="field"&gt;
+  &lt;span&gt;Name&lt;/span&gt;
+  &lt;input class="input" name="name" /&gt;
+&lt;/label&gt;
+&lt;button class="switch" data-tl="switch" role="switch" aria-checked="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;span class="stepper" data-tl="stepper" data-min="0" data-max="40" data-value="28"&gt;
+  &lt;button type="button" aria-label="Decrease"&gt;−&lt;/button&gt;
+  &lt;output&gt;28&lt;/output&gt;
+  &lt;button type="button" class="is-add" aria-label="Increase"&gt;+&lt;/button&gt;
+&lt;/span&gt;</code></pre>
+          </div>
+        </article>
+
+        <article class="doc" id="doc-table">
+          <div class="doc__head"><h3>Table & overlays</h3></div>
+          <div class="doc__live">
+        <div class="card card--flush">
+          <div class="chead"><div class="chead__text"><h2>Review queue</h2><p>Drawings waiting on a mark-up</p></div>
+            <div class="btnrow" style="margin:0;padding-right:16px">
+              <button class="btn btn--sm" type="button" data-tl-open="book-modal">Open modal</button>
+              <button class="btn btn--sm" type="button" data-tl-open="nav-drawer" data-tl-kind="drawer">Open drawer</button>
+              <button class="btn btn--sm btn--primary" type="button" id="btn-toast">Toast</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Drawing</th><th>Project</th><th>Owner</th><th>Stage</th><th class="r">Size</th></tr>
+              </thead>
+              <tbody>
+                <tr class="is-click"><td>Snag_list_17-11.pdf</td><td>Elm Park clinic</td><td>Chi Ngo</td><td><span class="pill pill--warn">Review</span></td><td class="r">742 KB</td></tr>
+                <tr class="is-click"><td>Massing_v3.skp</td><td>Hill School library</td><td>Eva Shore</td><td><span class="pill pill--info">Drawing</span></td><td class="r">41.8 MB</td></tr>
+                <tr class="is-click"><td>Handover_pack.pdf</td><td>Quay House retrofit</td><td>Ana Voss</td><td><span class="pill pill--good">Signed off</span></td><td class="r">11.4 MB</td></tr>
+                <tr class="is-click"><td>Planting_plan.dwg</td><td>Marsh View hut</td><td>Drew Pall</td><td><span class="pill pill--plain">To start</span></td><td class="r">3.2 MB</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+</div>
+          <div class="install__card">
+            <button class="btn btn--sm copy-btn" type="button" data-copy-target="#code-doc-table">Copy</button>
+            <pre class="doc__code" id="code-doc-table"><code>&lt;button class="btn" data-tl-open="book-modal"&gt;Open modal&lt;/button&gt;
+&lt;div class="modal-wrap" hidden&gt;
+  &lt;button class="scrim" data-tl-close&gt;&lt;/button&gt;
+  &lt;div class="modal" id="book-modal" role="dialog" aria-modal="true"&gt;…&lt;/div&gt;
+&lt;/div&gt;
+&lt;script type="module"&gt;
+  import {{ toast }} from "./talmo.min.js";
+  toast.show({{ message: "Session moved", action: "Undo" }});
+&lt;/script&gt;</code></pre>
+          </div>
+        </article>
+
+        <article class="doc" id="doc-empty">
+          <div class="doc__head"><h3>Empty state, meter, avatars</h3></div>
+          <div class="doc__live">
+        <div class="grid2">
+          <div class="card">
+            <div class="empty">
+              <span class="empty__icon"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-folder"/></svg></span>
+              <b>No archived projects</b>
+              <p>Once a job is signed off and the fee is closed it will land here.</p>
+              <button class="btn btn--sm" type="button">Browse live work</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="person"><span class="av av--lg">AV</span> <span><b>Ana Voss</b><small>Architect · 27.5h booked</small></span></div>
+            <p class="muted" style="font-size:var(--fs-sm);margin-bottom:8px">Week used</p>
+            <span class="meter meter--up"><i style="width:73%"></i></span>
+            <p style="margin-top:16px"><span class="av ">AV</span> <span class="av ">BC</span> <span class="av ">CN</span> <span class="avstack" style="margin-left:8px"><span class="av av--sm">AV</span><span class="av av--sm">ES</span><span class="av av--sm">DP</span></span></p>
+          </div>
+        </div>
+</div>
+          <div class="install__card">
+            <button class="btn btn--sm copy-btn" type="button" data-copy-target="#code-doc-empty">Copy</button>
+            <pre class="doc__code" id="code-doc-empty"><code>&lt;div class="empty"&gt;
+  &lt;b&gt;No archived projects&lt;/b&gt;
+  &lt;p&gt;Once a job is signed off it will land here.&lt;/p&gt;
+&lt;/div&gt;
+&lt;span class="meter"&gt;&lt;i style="width:73%"&gt;&lt;/i&gt;&lt;/span&gt;
+&lt;span class="av"&gt;AV&lt;/span&gt;</code></pre>
+          </div>
+        </article>
+
+        <article class="doc" id="doc-overlay">
+          <div class="doc__head"><h3>Finder, theme, toast</h3></div>
+          <div class="doc__live">
+            <div class="card">
+              <p class="muted" style="margin-bottom:12px">Press <span class="kbd">⌘K</span> or <span class="kbd">Ctrl</span>+<span class="kbd">K</span> to open the finder. Theme is stored in <code>localStorage</code>.</p>
+              <div class="btnrow" style="margin:0">
+                <button class="btn" type="button" data-tl-open="finder">Open finder</button>
+                <button class="btn" type="button" data-tl="theme">Toggle theme</button>
+                <button class="btn btn--primary" type="button" id="btn-toast-2">Show toast</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Talmo UI is a light vanilla kit. Visual language inspired by the <a href="https://codeandchill.store/templates/talmo">Talmo</a> template on Code and Chill. Sample names and figures are original (Northfield). Not affiliated, and not a substitute for the paid React app.</span>
+      <span><a href="https://github.com/ilorozco11/talmo-ui">GitHub</a> · MIT</span>
+    </footer>
+
+    <nav class="tabbar" data-tl="tabbar" aria-label="Mobile">
+      <span class="tabbar__pill" aria-hidden="true"></span>
+      <a href="#studio" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><span>Studio</span></a>
+      <a href="#planner"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span>Planner</span></a>
+      <a href="#kit-table"><svg class="ico" aria-hidden="true"><use href="#i-task"/></svg><span>Tasks</span></a>
+      <a href="#projects"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span>Projects</span></a>
+      <button type="button" data-tl-open="nav-drawer" data-tl-kind="drawer"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg><span>More</span></button>
+    </nav>
+  </div>
+
+  <button class="scrim" data-tl-scrim="finder" hidden type="button" aria-label="Close search" data-tl-close></button>
+  <div class="finder" id="finder" data-tl="finder" hidden role="dialog" aria-modal="true" aria-label="Search">
+    <div class="finder__in">
+      <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" placeholder="Search pages, people, projects…" aria-label="Search" />
+    </div>
+    <div class="finder__list">
+      <div class="finder__group" data-tl-group>Pages</div>
+      <button class="finder__item" data-tl-item data-label="Studio" data-group="Pages" data-hint="Home" type="button" onclick="location.hash='studio'"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg> Studio <small>Home</small></button>
+      <button class="finder__item" data-tl-item data-label="Planner" data-group="Pages" type="button" onclick="location.hash='planner'"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Planner</button>
+      <button class="finder__item" data-tl-item data-label="Library" data-group="Pages" data-hint="Components" type="button" onclick="location.hash='kit'"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg> Component library</button>
+      <div class="finder__group" data-tl-group>Projects</div>
+      <button class="finder__item" data-tl-item data-label="Quay House retrofit" data-group="Projects" type="button" onclick="location.hash='projects'"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg> Quay House retrofit</button>
+      <button class="finder__item" data-tl-item data-label="Elm Park clinic" data-group="Projects" type="button" onclick="location.hash='projects'"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg> Elm Park clinic</button>
+      <button class="finder__item" data-tl-item data-label="Hill School library" data-group="Projects" type="button" onclick="location.hash='projects'"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg> Hill School library</button>
+    </div>
+    <div class="finder__foot"><span><span class="kbd">↑↓</span> move</span><span><span class="kbd">↵</span> open</span><span><span class="kbd">esc</span> close</span></div>
+  </div>
+
+  <div class="modal-wrap" hidden>
+    <button class="scrim" type="button" aria-label="Close dialog" data-tl-close></button>
+    <div class="modal" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-title">
+      <div class="modal__head">
+        <h2 id="book-title">Book a session</h2>
+        <button class="ibtn ibtn--sm ibtn--flat" type="button" data-tl-close aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal__body">
+        <div class="formgrid">
+          <label class="field span2"><span>Title</span><input class="input" value="Library massing review" /></label>
+          <label class="field"><span>Start</span><input class="input" type="time" value="11:00" /></label>
+          <label class="field"><span>End</span><input class="input" type="time" value="12:30" /></label>
+        </div>
+      </div>
+      <div class="modal__foot">
+        <button class="btn btn--ghost" type="button" data-tl-close>Cancel</button>
+        <button class="btn btn--primary" type="button" id="btn-book">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" hidden>
+    <button class="scrim" type="button" aria-label="Close dialog" data-tl-close></button>
+    <div class="modal" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="up-title">
+      <div class="modal__head">
+        <h2 id="up-title">Upload files</h2>
+        <button class="ibtn ibtn--sm ibtn--flat" type="button" data-tl-close aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal__body">
+        <label class="drop">
+          <svg class="ico ico--lg" aria-hidden="true"><use href="#i-upload"/></svg>
+          <b>Drop drawings here</b>
+          <small class="muted">PDF, DWG, SKP or images up to 64 MB</small>
+          <input type="file" class="sr" multiple />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <button class="scrim" data-tl-scrim="nav-drawer" hidden type="button" aria-label="Close menu" data-tl-close></button>
+  <aside class="drawer" id="nav-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="nav-title">
+    <div class="drawer__head">
+      <h2 id="nav-title">Menu</h2>
+      <button class="ibtn ibtn--sm ibtn--flat" type="button" data-tl-close aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="drawer__body stack">
+      <a class="menu__item" href="#home" data-tl-close><svg class="ico" aria-hidden="true"><use href="#i-mark"/></svg> Overview</a>
+      <a class="menu__item" href="#studio" data-tl-close><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg> Studio</a>
+      <a class="menu__item" href="#planner" data-tl-close><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Planner</a>
+      <a class="menu__item" href="#projects" data-tl-close><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg> Projects</a>
+      <a class="menu__item" href="#kit" data-tl-close><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg> Component library</a>
+      <div class="menu__sep"></div>
+      <button class="menu__item" type="button" data-tl="theme"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg> Toggle theme</button>
+    </div>
+  </aside>
+
+  <div class="pop notices" id="notice-pop" hidden role="menu" aria-label="Notifications">
+    <div class="notices__head">Inbox <span class="badge">3</span></div>
+    <button class="notice is-unread" type="button"><span class="notice__text"><b>Chi uploaded a snag list</b><p>Elm Park clinic · 24 min ago</p></span></button>
+    <button class="notice is-unread" type="button"><span class="notice__text"><b>Review requested</b><p>Hill School massing · 52 min ago</p></span></button>
+    <button class="notice" type="button"><span class="notice__text"><b>Fee proposal sent</b><p>Harbour loft · Yesterday</p></span></button>
+  </div>
+  <div class="pop" id="me-pop" hidden role="menu">
+    <p class="menu__label">Ana Voss</p>
+    <button class="menu__item" type="button" data-tl="theme"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg> Toggle theme</button>
+    <a class="menu__item" href="https://github.com/ilorozco11/talmo-ui">GitHub</a>
+    <div class="menu__sep"></div>
+    <button class="menu__item menu__item--danger" type="button">Sign out</button>
+  </div>
+
+  <script type="module">
+    import { toast } from "../out/talmo.min.js";
+    window.TalmoToast = (m) => toast.show(m);
+    const show = (m) => toast.show(m);
+    document.getElementById("btn-toast")?.addEventListener("click", () =>
+      toast.show({ message: "Session moved · 11:15 start", action: "Undo", onAction: () => toast.show("Restored") })
+    );
+    document.getElementById("btn-toast-2")?.addEventListener("click", () =>
+      toast.show({ message: "Saved to the studio", action: "Undo" })
+    );
+    document.getElementById("btn-nudge")?.addEventListener("click", () =>
+      toast.show({ message: "Pushed 15 minutes", action: "Undo" })
+    );
+    document.getElementById("btn-book")?.addEventListener("click", () => {
+      toast.show("Session saved");
+      document.querySelector("#book-modal [data-tl-close]")?.click();
+    });
+
+    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const el = document.querySelector(btn.getAttribute("data-copy-target"));
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.innerText);
+          const old = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(() => (btn.textContent = old), 1400);
+        } catch {
+          btn.textContent = "Copy failed";
+        }
+      });
+    });
+
+    const fill = (key, val) =>
+      document.querySelectorAll(`[data-size="${key}"]`).forEach((n) => (n.textContent = val));
+    try {
+      const r = await fetch(new URL("../out/size.json", import.meta.url));
+      if (r.ok) {
+        const s = await r.json();
+        fill("js-gzip", s.js.gzipKB);
+        fill("css-gzip", s.css.gzipKB);
+        fill("total-gzip", s.total.gzipKB);
+        fill("total-min", s.total.minKB);
+      }
+    } catch {}
+  </script>
+</body>
+</html>
