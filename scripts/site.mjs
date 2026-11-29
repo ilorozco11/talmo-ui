@@ -16,12 +16,19 @@ await cp(join(root, "demo/demo.css"), join(site, "demo/demo.css"));
 await cp(join(root, "demo/favicon.svg"), join(site, "demo/favicon.svg"));
 await cp(join(root, "demo/favicon.svg"), join(site, "favicon.svg"));
 
-const ogPng = join(root, "docs/demo.png");
 try {
-  await cp(ogPng, join(site, "docs/demo.png"));
-  await cp(ogPng, join(site, "og.png"));
+  await cp(join(root, "docs/demo.svg"), join(site, "docs/demo.svg"));
+} catch {}
+try {
+  const svg = await readFile(join(root, "docs/demo.svg"), "utf8");
+  const m = svg.match(/base64,([A-Za-z0-9+/\s=]+)/);
+  if (m) {
+    const buf = Buffer.from(m[1].replace(/\s/g, ""), "base64");
+    await writeFile(join(site, "docs/demo.png"), buf);
+    await writeFile(join(site, "og.png"), buf);
+  }
 } catch {
-  /* screenshot may be added after the first build */
+  /* screenshot optional in early builds */
 }
 
 await writeFile(

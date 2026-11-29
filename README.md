@@ -10,7 +10,7 @@ A **zero-dependency** vanilla JS + CSS component library whose look is taken fro
 
 **[Live demo](https://ilorozco11.github.io/talmo-ui/)** · [Studio example](https://ilorozco11.github.io/talmo-ui/demo/#studio) · [Component gallery](https://ilorozco11.github.io/talmo-ui/demo/#kit)
 
-![Talmo UI demo](docs/demo.png)
+![Talmo UI demo](docs/demo.svg)
 
 This is not the paid React app and does not include its drag-to-reschedule engine, task board logic, GSAP motion, auth, or sample studio data. It is a tiny kit: one CSS file of design tokens and classes, plus a small ES module that wires the interactive bits.
 
